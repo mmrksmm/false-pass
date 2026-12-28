@@ -1,0 +1,48 @@
+A. Published exercise sets (OpenStax Prealgebra 2e)
+
+1.3  Subtract whole numbers, 159–170: 12 questions
+     unseen 12/12  Take the smaller digit from the bigger one
+     unseen 12/12  Borrow ten, but leave the next column alone
+     unseen 12/12  Borrowing from zero turns it into nine, and that is all
+     repair: 2 swaps, 0 extra questions, 0 still not caught  493 - 370 => 403 - 374; 268 - 106 => 200 - 106
+
+1.3  Subtract whole numbers, 159–182: 24 questions
+     caught 12/24  Take the smaller digit from the bigger one
+     caught 12/24  Borrow ten, but leave the next column alone
+     unseen 24/24  Borrowing from zero turns it into nine, and that is all
+     repair: 2 swaps, 0 extra questions, 0 still not caught  461 - 239 => 401 - 239; 486 - 257 => 406 - 257
+
+2.1  Order of operations, 43–56: 14 questions
+     caught  6/14  Just work from left to right
+     caught 12/14  Multiplication always comes before division
+     repair: 0 swaps, 0 extra questions, 0 still not caught  
+
+5.1  Order decimals, 59–70: 12 questions
+     caught  8/12  Longer decimals are bigger
+     caught 10/12  Shorter decimals are bigger
+     slip   11/12  Only the first two decimal places count
+     caught  8/12  The negative with the bigger digits is bigger
+     repair: 1 swaps, 0 extra questions, 0 still not caught  0.91 __ 0.901 => 0.91 __ 0.911
+
+4.5  Add and subtract fractions, 334–344: 11 questions
+     caught  0/11  Add the tops, add the bottoms
+     caught  7/11  Subtracting a negative is just subtracting
+     repair: 0 swaps, 0 extra questions, 0 still not caught  
+
+B. 500 random 8-question sheets per topic
+
+Comparing decimals (1–2 places)
+     a belief scores 100%: 18.2%   a belief is not clearly caught: 66.0%   fully repaired: 100.0% (average 1.6 swaps, 0.4 added questions)
+        10.0%  Longer decimals are bigger
+         8.6%  Shorter decimals are bigger
+Comparing fractions
+     a belief scores 100%: 7.8%   a belief is not clearly caught: 30.6%   fully repaired: 100.0% (average 1.3 swaps, 0.0 added questions)
+         7.4%  The fraction with fewer pieces missing is bigger
+         0.6%  A smaller denominator always wins
+         0.4%  Bigger numbers make a bigger fraction
+Column subtraction (3 digits)
+     a belief scores 100%: 72.8%   a belief is not clearly caught: 95.6%   fully repaired: 100.0% (average 1.8 swaps, 0.0 added questions)
+        72.8%  Borrowing from zero turns it into nine, and that is all
+Order of operations
+     a belief scores 100%: 9.2%   a belief is not clearly caught: 70.6%   fully repaired: 100.0% (average 0.0 swaps, 1.4 added questions)
+         9.2%  Just work from left to right
