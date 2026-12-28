@@ -4,6 +4,8 @@
 
 ![The False Pass page: a quiz marked 8 out of 8 under the headline Full marks. Wrong idea.](docs/hero.png)
 
+**[Try it live](https://mmrksmm.github.io/false-pass/)** or [watch the 46-second demo](https://mmrksmm.github.io/false-pass/docs/demo.mp4).
+
 A student who believes "longer decimals are bigger" can get 8 out of 8 on a decimals quiz, if every longer decimal on it happens to be the bigger one. The grade says "understood". It isn't true, and nobody finds out.
 
 False Pass borrows an idea from software. *Mutation testing* checks a test suite by planting bugs in the code and seeing whether the tests notice. False Pass plants misconceptions in imaginary students, sits them through your worksheet, and shows you who passes anyway.
