@@ -75,7 +75,7 @@ $('sample').innerHTML = `<optgroup label="Short quizzes">${QUIZZES.map((s) => `<
 $('sample').onchange = () => { $('sheet').value = all.find((s) => s.id === $('sample').value).text; picked = null; render(); };
 $('sheet').value = QUIZZES[0].text;
 
-const CLASS = [[2, 'I compare the tenths first.'], [9, 'I picture them on a number line.'], [4, '0.5 is the same as 0.50.'], [0, 'Longer decimals are always bigger.', true], [7, '7 tenths is more than 35 hundredths.']];
+const CLASS = [[0, 'I compare the tenths first.'], [13, 'I picture them on a number line.'], [2, '0.5 is the same as 0.50.'], [11, 'Longer decimals are always bigger.', true], [10, '7 tenths is more than 35 hundredths.']];
 $('lineup').innerHTML = CLASS.map(([k, idea, wrong], i) => `<button data-i="${i}" class="${wrong ? 'wrong' : ''}" aria-label="Student ${i + 1}, scored 8 out of 8"><span class="bubble">${idea}</span>${portrait(k)}<span class="sheet" aria-hidden="true"><b>8/8</b><i></i><i></i><i></i></span></button>`).join('');
 $('lineup').onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
   $('lineup').classList.add('open');

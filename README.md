@@ -60,4 +60,4 @@ Brown and Burton's BUGGY (1978) modelled students' subtraction bugs as procedure
 
 ## Credits
 
-Built for ConstructEd 2026 with Claude Code (Anthropic), which wrote the code, tests and text. Exercise numbers in `samples.js` come from OpenStax *Prealgebra 2e*. Code is MIT licensed.
+Built for ConstructEd 2026 with Claude Code (Anthropic), which wrote the code, tests and text. Exercise numbers in `samples.js` come from OpenStax *Prealgebra 2e*. Student portraits are [Open Peeps](https://www.openpeeps.com/) by Pablo Stanley (CC0), remixed with DiceBear. Code is MIT licensed.
