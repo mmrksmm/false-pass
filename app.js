@@ -13,10 +13,10 @@ function paperHTML(r, items) {
     const a = r.answers[i] ?? it.answer, w = esc(show(a, it).replace('-', '−')), bad = r.wrong[i];
     const q = esc(pretty(it.src));
     const body = it.type === 'cmp' ? q.replace(/\s*(?:__|&lt;|&gt;|=)\s*/, ` <span class="hand">${w}</span> `) : `${q} = <span class="hand">${w}</span>`;
-    return `<li><span class="n">${i + 1}</span><span>${body}</span>${bad ? `<span class="mark no" title="Correct answer">✗ ${esc(show(it.answer, it).replace('-', '−'))}</span>` : '<span class="mark" aria-label="correct">✓</span>'}</li>`;
+    return `<li style="--i:${i}"><span class="n">${i + 1}</span><span>${body}</span>${bad ? `<span class="mark no" title="Correct answer">✗ ${esc(show(it.answer, it).replace('-', '−'))}</span>` : '<span class="mark" aria-label="correct">✓</span>'}</li>`;
   }).join('');
   return `<p class="who"><b>${esc(r.student.belief)}</b><br>${esc(r.student.why)}</p>
-    <span class="score">${r.score}/${r.total}</span><ol>${rows}</ol>`;
+    <span class="score" style="--i:${items.length}">${r.score}/${r.total}</span><ol>${rows}</ol>`;
 }
 
 const LABEL = { unseen: 'Passes unseen', slip: 'Looks like a slip', caught: 'Caught' };
@@ -76,11 +76,14 @@ $('sample').onchange = () => { $('sheet').value = all.find((s) => s.id === $('sa
 $('sheet').value = QUIZZES[0].text;
 
 const CLASS = [[0, 'I compare the tenths first.'], [13, 'I picture them on a number line.'], [2, '0.5 is the same as 0.50.'], [11, 'Longer decimals are always bigger.', true], [10, '7 tenths is more than 35 hundredths.']];
-$('lineup').innerHTML = CLASS.map(([k, idea, wrong], i) => `<button data-i="${i}" class="${wrong ? 'wrong' : ''}" aria-label="Student ${i + 1}, scored 8 out of 8"><span class="bubble">${idea}</span>${portrait(k)}<span class="sheet" aria-hidden="true"><b>8/8</b><i></i><i></i><i></i></span></button>`).join('');
+$('lineup').innerHTML = CLASS.map(([k, idea, wrong], i) => `<button data-i="${i}" class="${wrong ? 'wrong' : ''}" aria-label="Student ${i + 1}, scored 8 out of 8"><span class="bubble">${idea}</span><span class="pop" style="--i:${i}">${portrait(k)}</span><span class="sheet" style="--i:${i}" aria-hidden="true"><b>8/8</b><i></i><i></i><i></i></span></button>`).join('');
 $('lineup').onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
   $('lineup').classList.add('open');
   $('reveal').textContent = (b.classList.contains('wrong') ? 'Good guess, but it was a guess.' : 'Not them. It’s the fourth student.') + ' The scores gave you nothing to go on, and scores are what a teacher sees.'; };
 $('sources').innerHTML = Object.entries(SOURCES).map(([k, [who, what]]) => `<li><b>${esc(who)}.</b> ${esc(what)} <span class="none">Used for: ${esc(STUDENTS.filter((s) => s.src === k).map((s) => s.belief.toLowerCase()).join('; '))}.</span></li>`).join('');
-$('ticks').innerHTML = '<span>✓</span>'.repeat(24);
+$('ticks').innerHTML = Array.from({ length: 24 }, (_, i) => `<span style="--i:${i}"><b>✓</b></span>`).join('');
 $('bars').innerHTML = [['Subtracting 3-digit numbers', 72.8], ['Comparing decimals', 18.2], ['Order of operations', 9.2], ['Comparing fractions', 7.8]].map(([t, v]) => `<div class="bar"><span>${t}</span><span class="track"><i style="width:${v}%"></i></span><b>${Math.round(v)}%</b></div>`).join('');
 render();
+// Each scene plays once, when the reader reaches it.
+const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: 0.35 });
+for (const el of [$('fix'), $('ticks'), $('bars')]) seen.observe(el);
