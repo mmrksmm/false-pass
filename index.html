@@ -3,79 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>False Pass: find what your maths quiz can't see</title>
-<meta name="description" content="Paste a maths worksheet. False Pass sits 22 imaginary students with documented misconceptions through it and shows which ones would still pass.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c5a45'/><path d='M8 17l6 6L25 9' fill='none' stroke='%23ff9ab8' stroke-width='4'/></svg>">
+<title>False Pass: find what your math quiz can’t see</title>
+<meta name="description" content="Paste a math worksheet. False Pass sits 22 imaginary students with documented misconceptions through it and shows which ones would still get full marks.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='white'/><path fill='%23d9262b' d='M5 19c3 2 5 5 7 9C16 17 23 9 32 4c-8 8-14 17-18 28-1 2-3 2-4 0-1-5-3-9-5-13z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Nanum+Pen+Script&family=STIX+Two+Text:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="js">
-<header class="top"><a class="name" href="#">False Pass</a><nav><a href="#tool">Check a worksheet</a><a href="#evidence">Evidence</a></nav></header>
-<main>
-<section class="board">
-  <div class="chalk" aria-hidden="true"><i>0.35 &gt; 0.7</i><i>1/3 + 1/5 = 2/8</i><i>3 + 8 × 5 = 55</i><i>75 − 47 = 32</i><i>−3 + −5 = 8</i></div>
-  <div class="wrap intro">
-    <h1>Five perfect scores. One of them doesn’t get it.</h1>
-    <p id="reveal" aria-live="polite">They all took the same decimals quiz. Click the student you suspect.</p>
-  </div>
-  <div class="lineup" id="lineup"></div>
-</section>
-<section class="wrap what">
-  <h2>Don’t test the students. Test the quiz.</h2>
-  <div><p>Some wrong ideas still give right answers. If a quiz only asks questions like that, a confused student gets full marks and nobody finds out.</p>
-  <p>False Pass sits imaginary students through your worksheet, each with one wrong idea documented by researchers. You see who would pass anyway, and which numbers to change so they can’t.</p></div>
-</section>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="fluid" x="-6%" y="-30%" width="112%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".011 .075" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="s"/>
+    <feDiffuseLighting in="n" surfaceScale="1.5" diffuseConstant="1.1" lighting-color="#fffffb" result="l"><feDistantLight azimuth="255" elevation="68"/></feDiffuseLighting>
+    <feComposite in="l" in2="s" operator="in" result="b"/>
+    <feDropShadow in="b" dx="0" dy="1.2" stdDeviation="1" flood-color="#1d1d1f" flood-opacity=".34"/>
+  </filter>
+  <symbol id="tick" viewBox="0 0 36 36"><path d="M4 19c3 2 6 5 8 10C16 18 23 9 33 3c-8 8-14 18-18 29-1 2-3 2-4 0-1-5-4-9-7-13z"/></symbol>
+  <symbol id="cross" viewBox="0 0 36 36"><path d="M6 6c8 6 15 13 23 23l-3 2C19 21 12 14 5 9zM30 4C21 11 13 20 8 31l3 1c5-10 11-18 21-26z"/></symbol>
+  <symbol id="ring" viewBox="0 0 120 90"><path d="M78 8C46 1 10 16 7 44c-3 27 28 40 58 37 30-2 50-20 48-42C111 17 84 7 52 13" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+</svg>
 
-<div class="rings" aria-hidden="true"></div>
-<section id="tool"><div class="wrap tool">
-  <div class="editor">
-    <h2 class="tape">Your worksheet</h2>
-    <label for="sample">Start from an example</label>
-    <select id="sample"></select>
-    <label for="sheet">Or type your own, one question per line</label>
-    <textarea id="sheet" spellcheck="false" rows="16"></textarea>
-    <p class="hint">Reads <code>0.7 __ 0.35</code>, <code>1/3 + 1/5</code>, <code>75 - 47</code>, <code>3 + 8 × 5</code>, <code>4^2</code>. Nothing you type leaves this page.</p>
-    <div id="errors" role="status"></div>
-  </div>
-  <div class="class">
-    <h2 id="verdict" aria-live="polite"></h2>
-    <p id="verdictSub"></p>
-    <ul id="students"></ul>
-  </div>
-  <div class="paperwrap"><div class="paper" id="paper" aria-live="polite"></div></div>
-</div></section>
+<header class="bar"><a href="#top" class="name">False Pass</a><nav><a href="#evidence">Evidence</a><a href="#tool" class="cta">Try it</a></nav></header>
 
-<section class="wrap"><div class="folder"><div class="page" id="fix"></div></div></section>
-
-<section id="key" class="wrap">
-  <div class="keyhead"><div><h2 class="tape">Answer key that explains wrong answers</h2><p>When a student writes one of these, you know what to talk to them about.</p></div><button class="btn quiet" id="print">Print the key</button></div>
-  <div class="scroll"><table id="keyTable"></table></div>
+<main id="top">
+<section class="hero">
+  <h1>Full marks.<br>Wrong idea.</h1>
+  <p>False Pass finds the misconceptions your math quiz can’t see.</p>
 </section>
 
-<section id="evidence" class="wrap"><div class="page taped">
-  <h2 class="tape">We found one in a real textbook</h2>
-  <div class="find"><div class="ticks" id="ticks" role="img" aria-label="24 questions, 24 ticks"></div>
-  <div><p class="big">A student who can’t borrow across a zero scores 24 out of 24.</p>
-  <p>That is questions 159 to 182 in section 1.3 of OpenStax <i>Prealgebra 2e</i>, a good free textbook. None of them needs that skill. The first twelve never need regrouping at all. Changing two questions fixes it.</p>
-  <p>We checked four sets from the book. The other three were sound or nearly so, and other parts of the chapter may cover this gap.</p></div></div>
-  <h2 class="tape">And chance does it all the time</h2>
-  <p>We made 500 random eight-question sheets for each topic and counted how many let a wrong idea score 100%.</p>
-  <div id="bars"></div>
-  <p>Every sheet could be repaired, usually with one or two changes. Random sheets are not teacher-made sheets, so this shows how easily a gap appears, not how often teachers leave one. Run <code>npm run eval</code> to get the same numbers.</p>
-</div></section>
-<section class="wrap prose">
-  <h2 class="tape" id="limits">What it cannot do</h2>
-  <ul>
-    <li>It checks questions, not children. A caught misconception still needs a teacher to talk about it.</li>
-    <li>Real students are inconsistent. These imaginary ones follow a single belief every time, which makes them a floor: if a perfectly consistent mistake slips through, an occasional one will too.</li>
-    <li>It knows 22 misconceptions in arithmetic. Word problems, algebra and geometry are not covered yet, and lines it cannot read are listed rather than guessed.</li>
-    <li>It has not been trialled with teachers yet. That is the next step.</li>
-  </ul>
-  <details><summary>Research behind the 22 misconceptions</summary><ul id="sources"></ul></details>
+<section class="story" id="story" data-step="1">
+  <div class="stage">
+    <div class="copy">
+      <div data-s="1"><h2>Eight right answers.</h2><p>Every comparison is correct. You’d tick it, smile and move on to the next topic.</p></div>
+      <div data-s="2"><h2>One wrong rule.</h2><p>This student thinks the longer decimal is always bigger. On this quiz, whenever the lengths differ, that happens to work.</p></div>
+      <div data-s="3"><h2>Change two&nbsp;numbers.</h2><p>False Pass finds the smallest edits that break the rule. The same student now gets <span id="after"></span>, and you know exactly why.</p><a class="btn" href="#tool">Try your worksheet</a></div>
+    </div>
+    <div class="desk"><div class="sheet" id="storySheet"></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="tool">
+  <div class="head"><h2>Now try yours.</h2><p>Type one question per line. Up to 22 imaginary students sit it, each with one wrong idea documented by researchers.</p></div>
+  <div class="samples" id="sample" role="group" aria-label="Example worksheets"></div>
+  <div class="panel tool">
+    <div class="editor">
+      <label for="sheet">Worksheet</label>
+      <textarea id="sheet" spellcheck="false" rows="15"></textarea>
+      <div id="errors" role="status"></div>
+      <p class="hint">Reads 0.7 __ 0.35, 1/3 + 1/5, 75 - 47, 3 + 8 × 5 and 4^2. Nothing you type leaves this page.</p>
+    </div>
+    <div class="class">
+      <h3 id="verdict" aria-live="polite"></h3>
+      <p id="verdictSub"></p>
+      <ul id="students"></ul>
+    </div>
+    <div class="view"><div class="sheet" id="paper"></div></div>
+  </div>
+  <div class="panel" id="fix"></div>
+  <div class="panel" id="key">
+    <div class="keyhead"><div><h3>What a wrong answer means</h3><p>An answer key for the mistakes, ready to print.</p></div><button class="btn soft" id="print">Print</button></div>
+    <div class="scroll"><table id="keyTable"></table></div>
+  </div>
+</section>
+
+<section class="wrap" id="evidence">
+  <div class="find">
+    <div><h2>It’s in the textbooks, too.</h2>
+      <p class="lead">A student who can’t borrow across a zero scores 24 out of 24 on this published set.</p>
+      <p>Questions 159 to 182 in section 1.3 of OpenStax <i>Prealgebra 2e</i>, a good free textbook, never need that skill. The first twelve never need regrouping at all. Changing two questions fixes it.</p>
+      <p>We checked four sets from the book. The other three were sound or nearly so, and other parts of the chapter may cover this gap.</p></div>
+    <div class="sheet ticks" id="ticks" role="img" aria-label="24 questions, 24 ticks"></div>
+  </div>
+  <div class="stats"><h3>How often chance hides a wrong idea</h3>
+    <dl id="stats"></dl>
+    <p>Share of random eight-question sheets, 500 per topic, on which at least one wrong idea scored 100%. Every sheet could be repaired, usually with one or two changes. Teachers don’t write random sheets, so this shows how easily a gap appears, not how often they leave one. <code>npm run eval</code> gives the same numbers.</p></div>
+</section>
+
+<section class="wrap notes">
+  <h2>What it can’t do.</h2>
+  <div class="cols">
+    <p><b>It checks questions, not children.</b> A caught misconception still needs a teacher to talk about it.</p>
+    <p><b>Real students are inconsistent.</b> These follow one belief every time. If a perfectly consistent mistake slips through, an occasional one will too.</p>
+    <p><b>It knows arithmetic.</b> 22 misconceptions so far. No word problems, algebra or geometry, and it lists what it can’t read instead of guessing.</p>
+    <p><b>No teacher has trialled it yet.</b> That is the next step.</p>
+  </div>
+  <details><summary>The research behind the 22 misconceptions</summary><ul id="sources"></ul></details>
 </section>
 </main>
-<footer class="wrap">MIT licensed. Runs entirely in your browser, with no account and no AI calls. Portraits: Open Peeps by Pablo Stanley, CC0.</footer>
+<footer class="wrap">Runs in your browser. No account, no student data, no AI calls. MIT licensed. Portraits: Microsoft Fluent Emoji, MIT.</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

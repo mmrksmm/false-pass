@@ -1,2 +1,2 @@
-// Portraits: Open Peeps by Pablo Stanley (CC0 1.0), remixed with DiceBear. One file per student and mood.
-export const portrait = (k, mood = 'smile') => `<img src="peeps/${k}-${mood}.svg" alt="" width="200" height="200">`;
+// Portraits: Microsoft Fluent Emoji (MIT, see people/LICENSE), scaled to 160 px. One per student.
+export const portrait = (k) => `<img src="people/${k}.webp" alt="" width="160" height="160">`;
