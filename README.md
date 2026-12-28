@@ -2,7 +2,7 @@
 
 **Find the misconceptions your maths quiz can't see.**
 
-![A student with a misconception scoring 8 out of 8](docs/hero.png)
+![Five cartoon students, each holding a quiz marked 8 out of 8](docs/hero.png)
 
 A student who believes "longer decimals are bigger" can get 8 out of 8 on a decimals quiz, if every longer decimal on it happens to be the bigger one. The grade says "understood". It isn't true, and nobody finds out.
 

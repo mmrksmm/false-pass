@@ -51,7 +51,7 @@ function drawFix() {
   if (!weak.length) { $('fix').innerHTML = '<h2>No changes needed</h2><p>Each misconception that applies to this sheet produces at least two wrong answers.</p>'; return; }
   const f = repair(state.items); state.fix = f;
   const n = f.swaps.length + f.adds.length;
-  const row = (x, k, add) => `<li><span class="n">${add ? 'New' : x.index + 1}</span><span class="q">${add ? '' : `<del>${esc(pretty(x.from))}</del>`}<ins>${esc(pretty(x.to))}</ins></span>
+  const row = (x, k, add) => `<li><span class="n">${add ? 'New' : x.index + 1}</span><span class="q">${add ? '' : `<del><span>${esc(pretty(x.from))}</span></del>`}<ins>${esc(pretty(x.to))}</ins></span>
     <span class="w">Catches: ${esc(x.exposes.map((s) => s.belief).join('; '))}</span><button class="btn quiet small" data-k="${k}" data-add="${add ? 1 : ''}">${add ? 'Add it' : 'Swap it'}</button></li>`;
   $('fix').innerHTML = `<h2>${say(n, 'change')} would catch ${f.remaining.length ? 'most of them' : weak.length === 1 ? 'it' : `all ${weak.length}`}</h2>
     <p>These stay as close to your own questions as possible: same type, similar size, one or two digits different.</p>
