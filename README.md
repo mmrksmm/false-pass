@@ -1,8 +1,8 @@
 # False Pass
 
-**Find the misconceptions your maths quiz can't see.**
+**Find the misconceptions your math quiz can't see.**
 
-![Five cartoon students, each holding a quiz marked 8 out of 8](docs/hero.png)
+![The False Pass page: a quiz marked 8 out of 8 under the headline Full marks. Wrong idea.](docs/hero.png)
 
 A student who believes "longer decimals are bigger" can get 8 out of 8 on a decimals quiz, if every longer decimal on it happens to be the bigger one. The grade says "understood". It isn't true, and nobody finds out.
 
@@ -10,7 +10,7 @@ False Pass borrows an idea from software. *Mutation testing* checks a test suite
 
 ## What it does
 
-1. **Audits.** Paste a worksheet, one question per line. Up to 22 imaginary students answer it, each following one misconception documented in maths education research.
+1. **Audits.** Paste a worksheet, one question per line. Up to 22 imaginary students answer it, each following one misconception documented in math education research.
 2. **Repairs.** It searches for the smallest number changes that expose every hidden misconception, keeping the question type and rough difficulty. If number changes can't do it, it suggests a new question.
 3. **Explains.** It prints an answer key that says what each wrong answer probably means: "32 for 75 − 47: takes the smaller digit from the bigger one".
 

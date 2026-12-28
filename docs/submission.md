@@ -1,6 +1,6 @@
 # False Pass
 
-**Tagline:** Mutation testing for maths worksheets: find the misconceptions your quiz can't see.
+**Tagline:** Mutation testing for math worksheets: find the misconceptions your quiz can't see.
 
 ## The problem
 
@@ -52,10 +52,10 @@ It covers arithmetic only, and it has not been trialled with teachers yet. The n
 
 ## Prior work
 
-The idea stands on Brown and Burton's BUGGY (1978), Steinle and Stacey's Decimal Comparison Test, and Conceptual Mutation Testing for programming problems (Prasad, Greenman, Nelson and Krishnamurthi, 2024). We did not find a tool that audits and repairs a teacher's own maths worksheet this way.
+The idea stands on Brown and Burton's BUGGY (1978), Steinle and Stacey's Decimal Comparison Test, and Conceptual Mutation Testing for programming problems (Prasad, Greenman, Nelson and Krishnamurthi, 2024). We did not find a tool that audits and repairs a teacher's own math worksheet this way.
 
 ## AI use
 
-Built with Claude Code (Anthropic), which did the research, code, tests and writing. The product itself uses no AI.
+Built with Claude Code (Anthropic), which did the research, design, code, tests and writing. Student portraits are Microsoft Fluent Emoji (MIT). The product itself uses no AI.
 
 **Built with:** javascript, html, css, node.js
